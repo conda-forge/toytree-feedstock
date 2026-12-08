@@ -1,11 +1,11 @@
 About toytree-feedstock
 =======================
 
-Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/toytree-feedstock/blob/main/LICENSE.txt)
+Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/toytree-feedstock/blob/dev/LICENSE.txt)
 
 Home: https://github.com/eaton-lab/toytree
 
-Package license: GPL-3.0-or-later
+Package license: GPL-3.0-only
 
 Summary: Tree visualization, manipulation, and evolutionary analysis library.
 
@@ -13,17 +13,18 @@ Development: https://github.com/eaton-lab/toytree
 
 Documentation: https://eaton-lab.org/toytree
 
-A simple library for tree visualization, manipulation, and evolutionary analysis in Python.
+A library for tree visualization, manipulation, and evolutionary analysis in Python.
 
 
 Current build status
 ====================
 
 
-<table><tr><td>All platforms:</td>
+<table><tr>
+    <td>All platforms:</td>
     <td>
-      <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=9573&branchName=main">
-        <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/toytree-feedstock?branchName=main">
+      <a href="https://github.com/conda-forge/toytree-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/conda-forge/toytree-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=dev">
       </a>
     </td>
   </tr>
@@ -39,49 +40,94 @@ Current release info
 Installing toytree
 ==================
 
-Installing `toytree` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
+Installing `toytree` from the `conda-forge/label/toytree_dev` channel can be achieved by adding `conda-forge/label/toytree_dev` to your channels with:
 
 ```
-conda config --add channels conda-forge
+conda config --add channels conda-forge/label/toytree_dev
 conda config --set channel_priority strict
 ```
 
-Once the `conda-forge` channel has been enabled, `toytree` can be installed with `conda`:
+How to use
+----------
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda install toytree
 ```
 
-or with `mamba`:
+</details>
+
+<details>
+<summary>With mamba</summary>
 
 ```
 mamba install toytree
 ```
 
-It is possible to list all of the versions of `toytree` available on your platform with `conda`:
+</details>
+
+<details>
+<summary>With pixi</summary>
 
 ```
-conda search toytree --channel conda-forge
+# for adding to your local project
+pixi add toytree
+# for installing globally
+pixi global install toytree
 ```
 
-or with `mamba`:
+</details>
+
+Search package versions
+-----------------------
+
+It is possible to list all of the versions of `toytree` available on your platform:
+
+<details>
+<summary>With conda</summary>
 
 ```
-mamba search toytree --channel conda-forge
+conda search toytree --channel conda-forge/label/toytree_dev
 ```
 
-Alternatively, `mamba repoquery` may provide more information:
+</details>
+
+<details>
+<summary>With mamba</summary>
+
+```
+mamba search toytree --channel conda-forge/label/toytree_dev
+```
+
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+pixi search toytree --channel conda-forge/label/toytree_dev
+```
+
+</details>
+
+<details>
+<summary>With mamba repoquery, which may provide more information</summary>
 
 ```
 # Search all versions available on your platform:
-mamba repoquery search toytree --channel conda-forge
+mamba repoquery search toytree --channel conda-forge/label/toytree_dev
 
 # List packages depending on `toytree`:
-mamba repoquery whoneeds toytree --channel conda-forge
+mamba repoquery whoneeds toytree --channel conda-forge/label/toytree_dev
 
 # List dependencies of `toytree`:
-mamba repoquery depends toytree --channel conda-forge
+mamba repoquery depends toytree --channel conda-forge/label/toytree_dev
 ```
+
+</details>
+
 
 
 About conda-forge
@@ -98,9 +144,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.

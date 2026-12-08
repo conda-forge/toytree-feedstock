@@ -1,18 +1,20 @@
 {% set name = "toytree" %}
-{% set version = "3.0.11" %}
+{% set version = "4.0.0a1" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://github.com/eaton-lab/toytree/archive/{{ version }}.tar.gz
-  sha256: 22f9d49fc38439e18332b46d3fba716b39654c4fb1642fc4b5e3beca36a2183b
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 18800ebe60cf7922da54aedcd13b04a174a061468a5d18305508c2e899d58906
 
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - toytree = toytree.cli.main:main
 
 requirements:
   host:
@@ -24,25 +26,34 @@ requirements:
     - numpy
     - scipy
     - pandas
-    - toyplot
+    - toyplot >=2.1.0
     - requests
     - loguru
-    - ghostscript
+    - statsmodels
+    - wcwidth >=0.2.13
+    # Include both the Python converter and native renderer for default export.
+    - cairosvg
+    - cairo
 
 test:
   requires:
     - python {{ python_min }}
+    - pip
   imports:
     - toytree
+    - cairosvg
+  commands:
+    - python -m pip check
+    - toytree --help
 
 about:
   home: https://github.com/eaton-lab/toytree
-  license: GPL-3.0-or-later
+  license: GPL-3.0-only
   license_family: GPL
   license_file: LICENSE.txt
   summary: Tree visualization, manipulation, and evolutionary analysis library.
   description: |
-    A simple library for tree visualization, manipulation, and evolutionary analysis in Python.
+    A library for tree visualization, manipulation, and evolutionary analysis in Python.
   doc_url: https://eaton-lab.org/toytree
   dev_url: https://github.com/eaton-lab/toytree
 
