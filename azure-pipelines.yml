@@ -1,9 +1,0 @@
-trigger: none
-pr: none
-jobs:
-- job: DisabledDevBootstrap
-  condition: false
-  pool:
-    vmImage: ubuntu-latest
-  steps:
-  - script: echo Dev publication disabled during review
