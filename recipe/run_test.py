@@ -2,13 +2,17 @@
 import importlib.util
 import json
 import tempfile
+from importlib.metadata import metadata
 from pathlib import Path
 
 import cairocffi
 import toytree
 from PIL import Image
 
-assert toytree.__version__ == "4.0.0a1"
+package = metadata("toytree")
+assert toytree.__version__ == package["Version"]
+assert package["License-Expression"] == "BSD-3-Clause"
+assert "LICENSE.txt" in package.get_all("License-File", [])
 for optional in ("numba", "torch", "pyro"):
     assert importlib.util.find_spec(optional) is None, optional
 

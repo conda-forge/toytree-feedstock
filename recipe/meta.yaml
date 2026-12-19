@@ -8,6 +8,10 @@ package:
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: 18800ebe60cf7922da54aedcd13b04a174a061468a5d18305508c2e899d58906
+  # The PyPI alpha ships BSD-3-Clause text but declares GPL in its metadata.
+  # Remove this patch once the upstream sdist declares BSD-3-Clause.
+  patches:
+    - bsd-license.patch
 
 build:
   noarch: python
@@ -20,7 +24,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=77.0.3
   run:
     - python >={{ python_min }}
     - numpy
@@ -48,8 +52,8 @@ test:
 
 about:
   home: https://github.com/eaton-lab/toytree
-  license: GPL-3.0-only
-  license_family: GPL
+  license: BSD-3-Clause
+  license_family: BSD
   license_file: LICENSE.txt
   summary: Tree visualization, manipulation, and evolutionary analysis library.
   description: |

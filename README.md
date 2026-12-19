@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/toytree-feedsto
 
 Home: https://github.com/eaton-lab/toytree
 
-Package license: GPL-3.0-only
+Package license: BSD-3-Clause
 
 Summary: Tree visualization, manipulation, and evolutionary analysis library.
 
