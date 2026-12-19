@@ -1,0 +1,4 @@
+python_min:
+  - "3.10"
+channel_targets:
+  - conda-forge toytree_dev

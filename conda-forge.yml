@@ -4,5 +4,9 @@ github:
   tooling_branch_name: main
 conda_build:
   pkg_format: '2'
-# No uploads while the dev release is under review.
-upload_on_branch: __disabled_dev_bootstrap__
+# Publish prereleases only from the dedicated upstream dev branch.
+upload_on_branch: dev
+github_actions:
+  max_parallel: 1
+workflow_settings:
+  store_build_artifacts: true
